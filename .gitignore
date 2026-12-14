@@ -1,0 +1,14 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Netlify CLI
+.netlify/
+
+# Configuració personal de Claude Code
+.claude/settings.local.json

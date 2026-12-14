@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>On mengem?</title>
+  <meta name="description" content="La meva llista de restaurants per provar.">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="On mengem?">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="stylesheet" href="estils.css">
+</head>
+<body>
+  <div class="pagina">
+    <header class="cap">
+      <h1>On mengem? <span aria-hidden="true">🍽️</span></h1>
+      <button type="button" id="sorpresa" class="pindola-blava">🎲 Sorprèn-me</button>
+    </header>
+
+    <div class="cerca">
+      <label class="camp-cerca">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="cerca" type="search" placeholder="Cerca un lloc, un plat, una zona…" aria-label="Cerca" autocomplete="off" enterkeyhint="search">
+        <kbd class="nomes-teclat" aria-hidden="true">/</kbd>
+      </label>
+    </div>
+
+    <div id="filtres-cuina" class="fila-xips" role="group" aria-label="Filtra per cuina"></div>
+    <div id="filtres-zona" class="fila-xips" role="group" aria-label="Filtra per zona"></div>
+
+    <div class="resum">
+      <span id="recompte" aria-live="polite"></span>
+      <button type="button" id="neteja" class="enllac" hidden>Neteja filtres</button>
+      <label class="ordre">
+        <span class="amagat">Ordena per</span>
+        <select id="ordre">
+          <option value="recents">↕ Recents</option>
+          <option value="nom">↕ Nom</option>
+          <option value="estat">↕ Per anar primer</option>
+        </select>
+      </label>
+    </div>
+
+    <main>
+      <ul id="llista" class="llista"></ul>
+      <div id="buit" class="buit" hidden></div>
+      <p id="mode" class="mode"></p>
+    </main>
+  </div>
+
+  <div id="fons-afegir" class="fons-afegir" hidden></div>
+  <form id="afegir" class="afegir" autocomplete="off">
+    <div class="afegir-fila">
+      <span id="afegir-icona" class="afegir-icona" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+      <input id="afegir-nom" placeholder="Nou restaurant" aria-label="Nom del restaurant nou" enterkeyhint="done" maxlength="120">
+      <kbd class="nomes-teclat" aria-hidden="true">N</kbd>
+      <button type="submit" id="afegir-boto" class="boto-primari" hidden>Afegeix</button>
+    </div>
+    <div id="afegir-panell" class="afegir-panell" hidden>
+      <div class="grup-xips">
+        <span class="etiqueta">Cuina</span>
+        <div id="afegir-cuines" class="fila-xips compacta" role="group" aria-label="Cuina del restaurant nou"></div>
+      </div>
+      <div class="grup-xips">
+        <span class="etiqueta">Zona</span>
+        <div id="afegir-zones" class="fila-xips compacta" role="group" aria-label="Zona del restaurant nou"></div>
+      </div>
+      <p class="pista">✨ Escriu el nom i prem Enter. Els detalls, després.</p>
+    </div>
+  </form>
+
+  <div id="avis" class="avis" role="status" aria-live="polite"></div>
+
+  <dialog id="fitxa" class="full" aria-labelledby="fitxa-titol"></dialog>
+  <dialog id="sorpresa-dialeg" class="targeta" aria-label="Sorprèn-me"></dialog>
+  <dialog id="nova" class="targeta"></dialog>
+
+  <script src="config.js"></script>
+  <script src="js/dades-inicials.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
